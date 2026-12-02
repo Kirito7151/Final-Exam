@@ -4,21 +4,32 @@ Question1();
 System.Console.WriteLine();
 Question2();
 System.Console.WriteLine();
-//Question3();
+Question3();
 System.Console.WriteLine();
-//Question4();
+Question4();
 System.Console.WriteLine();
-//Question5();//
+Question5();
 System.Console.WriteLine();
-//Question6();
+Question6();
 System.Console.WriteLine();
-//Question7();
+Question7();
 System.Console.WriteLine();
 Question8();
 System.Console.WriteLine();
 Question9();
 System.Console.WriteLine();
-
+Question10();
+System.Console.WriteLine();
+Question11();
+System.Console.WriteLine();
+Question12();
+System.Console.WriteLine();
+Question13();
+System.Console.WriteLine();
+Question14();
+System.Console.WriteLine();
+Question15();
+System.Console.WriteLine();
 
 
 static void Question1()
@@ -69,16 +80,15 @@ static void Question4()
 }
 static void Question5()
 {
-    System.Console.Write("Side a of the trinangle? ");
-    int sidea = Convert.ToInt32(Console.ReadLine());
-    System.Console.Write("Side b of the trinangle? ");
-    int sideb = Convert.ToInt32(Console.ReadLine());
-double Hypotenuse = Math.Sqrt(sidea) * Math.Pow(sideb,1);
-
-    System.Console.WriteLine("Side a: " + sidea);
-    System.Console.WriteLine("Side b: " + sideb);
-    System.Console.WriteLine("Hypotenuse: 8.06");
+    Console.Write("Side a: ");
+    double sideA = Convert.ToDouble(Console.ReadLine());
+    Console.Write("Side b: ");
+    double sideB = Convert.ToDouble(Console.ReadLine());
+    double hypotenuse = Math.Sqrt(Math.Pow(sideA, 2) + Math.Pow(sideB, 2));
+    double roundedHypotenuse = Math.Round(hypotenuse, 2);
+    Console.WriteLine("Hypotenuse: " + roundedHypotenuse);
 }
+
 static void Question6()
 {
     System.Console.Write("Temperture: ");
@@ -124,18 +134,138 @@ static void Question7()
 }
 static void Question8()
 {
-    
+    int total = 0;
+    int count = 0;
+
+    while (total < 100)
+    {
+     Console.Write("Enter a number: ");
+        int number = int.Parse(Console.ReadLine());
+
+        total += number;
+         count++;
+    }
+
+        Console.WriteLine($"You reached {total} after {count} numbers.");
 }
 
 static void Question9()
 {
-    System.Console.Write("Enter a whole number: ");
-    int number = Convert.ToInt32(Console.ReadLine());
-    System.Console.WriteLine("Multiples of " + number + ":");
-    int total = 0;
-    for(int i = 1; i<number; i++ )
+    Console.Write("Enter a whole number: ");
+    int number = int.Parse(Console.ReadLine());
+    Console.WriteLine($"Multiples of {number}:");
+    for (int i = 1; i <= 5; i++)
     {
-        total = total * i;
+        Console.WriteLine(number * i);
     }
-    System.Console.WriteLine(total);
+}
+
+static void Question10()
+{
+    string choice;
+    do 
+    {
+        Console.Write("Enter a name: ");
+        string name = Console.ReadLine();
+        Console.WriteLine($"Hello, {name}!");
+        Console.Write("Another name? (y/n): ");
+        choice = Console.ReadLine();
+    }while (choice?.ToLower() == "y");
+
+    Console.WriteLine("Done!");
+}
+
+static void Question11()
+{
+    Console.Write("Rows: ");
+    int rows = int.Parse(Console.ReadLine());
+    Console.Write("Columns: ");
+    int columns = int.Parse(Console.ReadLine());
+
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < columns; j++)
+        {
+            Console.Write("#");
+        }
+        Console.WriteLine();
+    }
+}
+
+static void Question12()
+{
+    {
+        Console.Write("Distance in miles: ");
+        double miles = Convert.ToDouble(Console.ReadLine());
+        double kilometers = MilesToKilometers(miles);
+        Console.WriteLine($"{miles} miles is {kilometers:F1} kilometers.");
+    }
+}
+static double MilesToKilometers(double miles)
+    {
+        return miles * 1.609;
+    }
+
+static void Question13()
+{
+   int[] scores = new int[5];
+    for (int i = 0; i < scores.Length; i++)
+        {
+            Console.Write($"Enter score {i + 1}: ");
+            scores[i] = int.Parse(Console.ReadLine());
+        }
+        int highest = scores[0]; 
+        for (int i = 1; i < scores.Length; i++)
+        {
+            if (scores[i] > highest)
+            {
+                highest = scores[i];
+            }
+        }
+        Console.WriteLine($"Highest score: {highest}");
+}
+
+static void Question14()
+{
+    {
+    Console.Write("First name: ");
+    string firstName = Console.ReadLine();
+    Console.Write("Last name: ");
+    string lastName = Console.ReadLine();
+    string initials = $"{firstName[0]}{lastName[0]}".ToUpper();
+    string fullName = $"{firstName} {lastName}".ToUpper();
+    int letterCount = firstName.Length + lastName.Length;
+    Console.WriteLine($"Initials: {initials}");
+    Console.WriteLine($"Full name: {fullName}");
+    Console.WriteLine($"Letters in name: {letterCount}");
+    }
+}
+
+static void Question15()
+{
+   string fileName = "scores.txt";
+
+    using (StreamWriter writer = new StreamWriter(fileName))
+        {
+        for (int i = 1; i <= 3; i++)
+        {
+            Console.Write($"Score {i}: ");
+            string input = Console.ReadLine();
+            writer.WriteLine(input);
+        }
+        }
+        int total = 0;
+        Console.WriteLine($"Saved to {fileName}. Here is what the file contains:");
+
+        using (StreamReader reader = new StreamReader(fileName))
+        {
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                Console.WriteLine(line);
+                total += int.Parse(line);
+            }
+        }
+
+        Console.WriteLine($"Total: {total}");
 }
