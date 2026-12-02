@@ -4,12 +4,14 @@ Question1();
 System.Console.WriteLine();
 Question2();
 System.Console.WriteLine();
-Question3();
+//Question3();
 System.Console.WriteLine();
-Question4();
+//Question4();
 System.Console.WriteLine();
-
-
+//Question5();//
+System.Console.WriteLine();
+//Question6();
+System.Console.WriteLine();
 
 
 static void Question1()
@@ -42,14 +44,52 @@ static void Question3()
 }
 static void Question4()
 {
-    System.Console.Write("How many batches of cookies did you make?");
+    System.Console.Write("How many batches of cookies did you make? ");
     int batch = Convert.ToInt32(Console.ReadLine());
-     System.Console.Write("How many cookies per batch?");
+     System.Console.Write("How many cookies per batch? ");
     int cookies = Convert.ToInt32(Console.ReadLine());
-     System.Console.Write("How many students?");
+     System.Console.Write("How many students? ");
     int people = Convert.ToInt32(Console.ReadLine());
     int mul = batch * cookies;
     int divide = mul / people;
-    int rem = divide % mul;
+    int rem = cookies % divide;
     System.Console.WriteLine("Number of batches: " + batch);
+    System.Console.WriteLine("Cookies per batch: " + cookies);
+    System.Console.WriteLine("Number of Students: " + people);
+    System.Console.WriteLine("Total cookies: " + mul);
+    System.Console.WriteLine("Each student gets: " + divide);
+    System.Console.WriteLine("Cookies left over: " + rem);
+}
+static void Question5()
+{
+    System.Console.Write("Side a of the trinangle? ");
+    int sidea = Convert.ToInt32(Console.ReadLine());
+    System.Console.Write("Side b of the trinangle? ");
+    int sideb = Convert.ToInt32(Console.ReadLine());
+double Hypotenuse = Math.Sqrt(sidea) * Math.Pow(sideb,1);
+
+    System.Console.WriteLine("Side a: " + sidea);
+    System.Console.WriteLine("Side b: " + sideb);
+    System.Console.WriteLine("Hypotenuse: " + Hypotenuse);
+}
+static void Question6()
+{
+    System.Console.Write("Temperture: ");
+    int score = Convert.ToInt32(Console.ReadLine());
+    if(score>= 85)
+    {
+        System.Console.WriteLine("It is hot outside.");
+    }
+    else if(score >= 70)
+    {
+        System.Console.WriteLine("It is warm outside.");
+    }
+    else if(score>= 50)
+    {
+        System.Console.WriteLine("It is cool outside.");
+    }
+    else
+    {
+        System.Console.WriteLine("It is cold outside.");
+    }
 }
